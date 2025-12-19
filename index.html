@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Motor Speed Control Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Separately Excited <span>DC Motor</span> Simulation</h1>
+
+        <div class="grid-layout">
+            <div class="controls-card">
+                <h3>Motor Parameters</h3>
+
+                <div class="input-group">
+                    <label for="p-rated">Rated Power (Watt)</label>
+                    <input type="number" id="p-rated" value="75000">
+                </div>
+
+                <div class="input-group">
+                    <label for="vt-rated">Terminal Voltage (V)</label>
+                    <input type="number" id="vt-rated" value="250">
+                </div>
+
+                <div class="input-group">
+                    <label for="ra">Armature Resistance (Ω)</label>
+                    <input type="number" id="ra" value="0.042" step="0.001">
+                </div>
+
+                <div class="input-group">
+                    <label for="n-max">Maximum Speed (rpm)</label>
+                    <input type="number" id="n-max" value="2400">
+                </div>
+
+                <div class="input-group">
+                    <label for="n-base">Base Speed (rpm)</label>
+                    <input type="number" id="n-base" value="1450">
+                </div>
+
+                <button id="calc-btn">RUN SIMULATION</button>
+                <div id="error-message" class="error-msg"></div>
+
+                <hr>
+                <div class="info-text">
+                    <p><strong>Reference Info:</strong><br>
+                        It is assumed the motor reaches rated voltage at 2400 rpm with 4.5A field current.</p>
+                </div>
+            </div>
+
+            <div class="charts-area">
+                <div class="chart-card">
+                    <canvas id="chartVa"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="chartIf"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="chartIa"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+
+        <div style="background: #f0f0f0; padding: 15px; border-radius: 8px; text-align: center;">
+            <label for="sim-slider" style="font-weight: bold; font-size: 1.2rem;">Simulation Speed Control (RPM)</label>
+            <input type="range" id="sim-slider" min="0" max="0" value="0" step="20"
+                style="width: 100%; margin-top: 10px;">
+            <div
+                style="display: flex; justify-content: space-around; margin-top: 10px; font-family: monospace; font-size: 1.1rem;">
+                <span>Speed: <b id="disp-n">0</b> rpm</span>
+                <span>Va: <b id="disp-va">0</b> V</span>
+                <span>Ia: <b id="disp-ia">0</b> A</span>
+                <span>If: <b id="disp-if">0</b> A</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; height: 400px;">
+            <div id="3d-container"
+                style="flex: 1; background: #000; border-radius: 8px; overflow: hidden; position: relative;">
+                <div
+                    style="position: absolute; top: 10px; left: 10px; color: white; font-family: sans-serif; background: rgba(0,0,0,0.5); padding: 5px;">
+                    3D Motor View</div>
+            </div>
+
+            <div style="flex: 1; background: #fff; border: 1px solid #ccc; border-radius: 8px; position: relative;">
+                <canvas id="circuitCanvas" style="width: 100%; height: 100%;"></canvas>
+                <div
+                    style="position: absolute; top: 10px; left: 10px; font-family: sans-serif; background: rgba(255,255,255,0.8); padding: 5px;">
+                    2D Circuit & Cross-section</div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
